@@ -42,14 +42,16 @@ export default function PrestationsPage() {
           <section key={category.id} id={category.id} aria-labelledby={`${category.id}-titre`} className="py-12 sm:py-16">
             <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
               <Reveal className={`lg:col-span-5 ${index % 2 === 1 ? "lg:order-2 lg:col-start-8" : ""}`}>
-                <div className="relative aspect-4/5 overflow-hidden bg-beige sm:aspect-3/2 lg:sticky lg:top-36 lg:aspect-4/5">
-                  <Image
-                    src={category.image}
-                    alt={category.imageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="object-cover"
-                  />
+                <div className="lg:sticky lg:top-36">
+                  <div className="relative aspect-4/5 overflow-hidden bg-beige sm:aspect-3/2 lg:aspect-4/5">
+                    <Image
+                      src={category.image}
+                      alt={category.imageAlt}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </Reveal>
 
