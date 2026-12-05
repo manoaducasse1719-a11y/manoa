@@ -23,6 +23,29 @@ npm run lint
 | `/galerie` | Galerie filtrable avec visionneuse (clavier : ← → Échap) |
 | `/contact` | Coordonnées, horaires, formulaire validé (client + serveur) |
 
+## Déployer sur Vercel
+
+Le projet est prêt : aucune configuration manuelle n'est nécessaire.
+
+1. Pousser le dépôt sur GitHub (ou GitLab / Bitbucket).
+2. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt. Vercel détecte Next.js automatiquement (`npm run build`, Node ≥ 20.9).
+3. Cliquer sur **Deploy**.
+
+Ou en ligne de commande :
+
+```bash
+npx vercel          # déploiement de prévisualisation
+npx vercel --prod   # mise en production
+```
+
+Points utiles :
+
+- **URL du site** : sans variable, l'URL de production Vercel (`*.vercel.app`) est utilisée automatiquement pour le SEO. Avec un domaine personnalisé, définir `NEXT_PUBLIC_SITE_URL` dans *Settings → Environment Variables* (voir `.env.example`), puis redéployer.
+- **Région** : `vercel.json` place les fonctions serveur (formulaire de contact) à Paris (`cdg1`), au plus près des visiteurs.
+- **Sécurité** : en-têtes HTTP (`nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS) définis dans `next.config.ts`.
+- **Images** : optimisées par Vercel en AVIF/WebP ; les originaux de `public/images` sont mis en cache 30 jours.
+- **Indexation** : désactivée pour la démo (`indexable: false` dans `src/config/site.ts`). La passer à `true` pour un vrai client.
+
 ## Adapter le site à un nouveau client
 
 1. **`src/config/site.ts`** — toutes les données : nom, coordonnées, horaires, prestations et tarifs, équipe, galerie, témoignages, réseaux sociaux.
@@ -31,7 +54,7 @@ npm run lint
    - `contact.isFictional` : passer à `false` pour retirer les mentions « fictif ».
 2. **`src/app/globals.css`** — palette et polices (bloc `@theme`).
 3. **`public/images/`** — remplacer les photos (mêmes noms, ou mettre à jour `site.ts`).
-4. **`NEXT_PUBLIC_SITE_URL`** — URL publique (voir `.env.example`), utilisée pour le SEO.
+4. **`NEXT_PUBLIC_SITE_URL`** — URL publique du domaine personnalisé (voir `.env.example`), utilisée pour le SEO.
 
 ## Formulaire de contact
 

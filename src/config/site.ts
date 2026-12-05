@@ -52,8 +52,16 @@ export const site = {
   tagline: "Salon de coiffure",
   description:
     "Maison Élégance, salon de coiffure haut de gamme : coupes sur mesure, colorations, balayages et soins capillaires dans un cadre raffiné.",
-  /** URL publique du site — à remplacer lors de la mise en ligne. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://maison-elegance.example",
+  /**
+   * URL publique du site (SEO, Open Graph, sitemap).
+   * Priorité : NEXT_PUBLIC_SITE_URL (domaine personnalisé) › URL de production
+   * fournie automatiquement par Vercel › valeur de secours.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://maison-elegance.example"),
   locale: "fr_FR",
   demoNotice:
     "Site de démonstration réalisé pour un portfolio. Le salon, l'adresse, l'équipe et les témoignages sont fictifs.",
